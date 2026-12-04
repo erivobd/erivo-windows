@@ -1,0 +1,24 @@
+{
+  "name": "ERIVO Windows Cloud Desktop (Ubuntu XFCE)",
+  "build": {"dockerfile": "Dockerfile", "context": ".."},
+  "remoteUser": "vscode",
+  "updateRemoteUserUID": true,
+  "forwardPorts": [6080],
+  "portsAttributes": {
+    "6080": {
+      "label": "ERIVO Ubuntu Desktop (noVNC)",
+      "onAutoForward": "notify",
+      "visibility": "private"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "workbench.colorTheme": "Default Dark Modern",
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  },
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "shutdownAction": "stopContainer"
+}
